@@ -83,11 +83,13 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 10, 15, 0.8);
+  background: rgba(10, 10, 15, 0.95);
   backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: var(--glass-border);
   padding: 0 24px;
   height: var(--header-height);
+  transition: all 0.3s ease;
 }
 
 .header-content {
@@ -98,6 +100,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  transition: all 0.3s ease;
 }
 
 .logo-section {
@@ -164,6 +167,7 @@ body::before {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .quick-link {
@@ -227,7 +231,10 @@ body::before {
   justify-content: center;
   gap: 8px;
   padding: 16px 24px;
-  background: var(--color-bg-elevated);
+  background: rgba(18, 18, 26, 0.95);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .tab-btn {
@@ -243,6 +250,7 @@ body::before {
   font-weight: 500;
   cursor: pointer;
   transition: all var(--transition-normal);
+  white-space: nowrap;
 }
 
 .tab-btn:hover {
@@ -818,20 +826,32 @@ body::before {
 
 @media (max-width: 768px) {
   .header {
-    padding: 0 16px;
+    position: relative;
+    height: auto;
+    padding: 16px;
+    background: var(--color-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   
   .header-content {
-    flex-wrap: wrap;
-    padding: 12px 0;
-    height: auto;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .logo-section {
+    justify-content: center;
   }
   
   .search-container {
-    order: 3;
     max-width: none;
     width: 100%;
+  }
+
+  .quick-links {
+    justify-content: center;
+    flex-wrap: wrap;
   }
   
   .tagline {
@@ -858,16 +878,46 @@ body::before {
   .track-name {
     font-size: 0.85rem;
   }
+
+  .mode-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: 12px;
+    background: rgba(10, 10, 15, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
 }
 
 @media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+
+  .logo-section .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text h1 {
+    font-size: 1.2rem;
+  }
+
+  .quick-link {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+
   .mode-tabs {
-    padding: 12px 16px;
+    padding: 8px;
+    gap: 4px;
   }
   
   .tab-btn {
-    padding: 10px 20px;
-    font-size: 0.9rem;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    flex: 1;
+    justify-content: center;
   }
   
   .youtube-input-container {
