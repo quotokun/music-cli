@@ -190,6 +190,26 @@ function playStation(station) {
 function updateNowPlaying(name, category = '') {
   document.getElementById('track-name').textContent = name;
   document.getElementById('track-category').textContent = category;
+  
+  const baseTitle = 'music-cli | Code. Listen. Iterate.';
+  const newTitle = name ? `${name} - ${baseTitle}` : baseTitle;
+  document.title = newTitle;
+  
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  const twitterTitle = document.querySelector('meta[property="twitter:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', newTitle);
+  if (twitterTitle) twitterTitle.setAttribute('content', newTitle);
+  
+  if (category && category !== 'YouTube') {
+    const desc = `Now playing ${name} (${category}) on music-cli - the music player for coders.`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const twitterDesc = document.querySelector('meta[property="twitter:description"]');
+    
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+    if (twitterDesc) twitterDesc.setAttribute('content', desc);
+  }
 }
 
 function setupEventListeners() {
