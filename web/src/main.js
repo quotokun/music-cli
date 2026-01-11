@@ -170,12 +170,9 @@ function renderQuickLinks() {
     a.className = 'quick-link' + (link.highlight ? ' github-link' : '');
 
     const iconSpan = createIconElement(link.icon);
-    const textSpan = document.createElement('span');
-    textSpan.className = 'link-text';
-    textSpan.textContent = link.text;
+    a.title = link.text;
 
     a.appendChild(iconSpan);
-    a.appendChild(textSpan);
     container.appendChild(a);
   });
 }
