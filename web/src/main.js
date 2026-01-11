@@ -364,9 +364,14 @@ function switchMode(mode) {
   });
 
   // Toggle search container visibility based on mode
-  const searchContainer = document.querySelector('.search-container');
-  if (searchContainer) {
-    searchContainer.style.display = mode === 'radio' ? 'block' : 'none';
+  const radioSearchContainer = document.getElementById('radio-search-container');
+  const youtubeSearchContainer = document.getElementById('youtube-search-container');
+  
+  if (radioSearchContainer) {
+    radioSearchContainer.style.display = mode === 'radio' ? 'block' : 'none';
+  }
+  if (youtubeSearchContainer) {
+    youtubeSearchContainer.style.display = mode === 'youtube' ? 'block' : 'none';
   }
   
   if (mode === 'youtube') {

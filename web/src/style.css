@@ -242,6 +242,31 @@ body::before {
   box-shadow: 0 0 0 3px var(--color-primary-glow);
 }
 
+.header-input-group {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.header-play-btn {
+  padding: 8px 16px;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-xl);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.header-play-btn:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+  transform: translateY(-1px);
+}
+
 .main-nav {
   display: flex;
   gap: 12px;
@@ -638,57 +663,6 @@ body::before {
   height: 6px;
   background: var(--color-primary);
   border-radius: 50%;
-}
-
-.youtube-input-container {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.youtube-input {
-  flex: 1;
-  padding: 16px 24px;
-  background: var(--color-bg-glass);
-  border: var(--glass-border);
-  border-radius: var(--radius-xl);
-  color: var(--color-text);
-  font-size: 1rem;
-  outline: none;
-  transition: all var(--transition-normal);
-}
-
-.youtube-input::placeholder {
-  color: var(--color-text-muted);
-}
-
-.youtube-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-glow);
-}
-
-.youtube-play-btn {
-  padding: 16px 32px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-  border: none;
-  border-radius: var(--radius-xl);
-  color: white;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-normal);
-}
-
-.youtube-play-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
-}
-
-.youtube-play-btn:active {
-  transform: translateY(0);
 }
 
 .youtube-player-container {
@@ -1192,13 +1166,5 @@ body::before {
   .quick-link {
     padding: 8px 12px;
     font-size: 0.75rem;
-  }
-
-  .youtube-input-container {
-    flex-direction: column;
-  }
-  
-  .youtube-play-btn {
-    width: 100%;
   }
 }

@@ -52,16 +52,19 @@
               <p class="tagline">Code. Listen. Iterate.</p>
             </div>
           </div>
-          <div class="search-container">
+          <div class="search-container" id="radio-search-container">
             <input type="text" id="search-input" placeholder="Search stations..." class="search-input" />
+          </div>
+          <div class="search-container" id="youtube-search-container" style="display: none;">
+            <div class="header-input-group">
+              <input type="text" id="youtube-url" placeholder="Paste YouTube URL here..." class="search-input" />
+              <button id="youtube-play-btn" class="header-play-btn">Play</button>
+            </div>
           </div>
           <nav class="main-nav">
             <a href="/" class="nav-link active" data-link>Radio</a>
             <a href="/youtube" class="nav-link" data-link>YouTube</a>
           </nav>
-          <div class="quick-links" id="quick-links">
-            <!-- Icons will be injected here -->
-          </div>
         </div>
       </header>
 
@@ -83,10 +86,6 @@
         </section>
 
         <section id="youtube-mode" class="mode-section">
-          <div class="youtube-input-container">
-            <input type="text" id="youtube-url" placeholder="Paste YouTube URL here..." class="youtube-input" />
-            <button id="youtube-play-btn" class="youtube-play-btn">Play</button>
-          </div>
           <div class="youtube-player-container">
             <div id="youtube-player"></div>
             <div id="youtube-placeholder" class="youtube-placeholder">
