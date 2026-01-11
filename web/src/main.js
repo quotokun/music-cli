@@ -343,6 +343,12 @@ function switchMode(mode) {
   document.querySelectorAll('.mode-section').forEach(section => {
     section.classList.toggle('active', section.id === `${mode}-mode`);
   });
+
+  // Toggle search container visibility based on mode
+  const searchContainer = document.querySelector('.search-container');
+  if (searchContainer) {
+    searchContainer.style.display = mode === 'radio' ? 'block' : 'none';
+  }
   
   if (mode === 'youtube') {
     audioManager.pause();
