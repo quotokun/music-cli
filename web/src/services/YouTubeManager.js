@@ -87,7 +87,7 @@ function initPlayer(containerId) {
 
 function playVideo(urlOrId) {
   const videoId = extractVideoId(urlOrId) || urlOrId;
-  
+
   if (!isReady) {
     pendingPlay = videoId;
     return false;

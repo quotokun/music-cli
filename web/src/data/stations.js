@@ -120,8 +120,8 @@ export function getRandomStationForMood(mood) {
  */
 export function searchStations(query) {
   const q = query.toLowerCase();
-  return stations.filter(s => 
-    s.name.toLowerCase().includes(q) || 
+  return stations.filter(s =>
+    s.name.toLowerCase().includes(q) ||
     s.category.toLowerCase().includes(q)
   );
 }

@@ -43,7 +43,7 @@ class AudioManager {
     this.audio.src = station.url;
     this.audio.volume = this.volume;
     this._notifyStateChange('loading');
-    
+
     return this.audio.play()
       .then(() => {
         this.isPlaying = true;

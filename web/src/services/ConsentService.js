@@ -25,7 +25,7 @@ const ConsentService = {
     this.preferences = { ...this.preferences, ...newPreferences, necessary: true };
     localStorage.setItem('music-cli-consent', JSON.stringify(this.preferences));
     this.applyConsent();
-    
+
     window.dispatchEvent(new CustomEvent('consent-changed', { detail: this.preferences }));
   },
 
@@ -37,7 +37,7 @@ const ConsentService = {
 
   loadGoogleAnalytics() {
     if (window.gtag_initialized) return;
-    
+
     const GA_ID = 'G-GY8RFCKBS0';
     const script = document.createElement('script');
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;

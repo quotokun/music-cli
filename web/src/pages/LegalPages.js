@@ -4,7 +4,7 @@ export const LegalPages = {
       <div class="legal-content">
         <h1>Privacy Policy</h1>
         <p>Last updated: January 11, 2026</p>
-        
+
         <section>
           <h2>1. Introduction</h2>
           <p>Welcome to music-cli web. We respect your privacy and are committed to protecting your personal data.</p>
