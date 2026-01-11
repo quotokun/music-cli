@@ -346,7 +346,7 @@ body::before {
 }
 
 .site-footer {
-  padding: 40px 24px 20px 24px;
+  padding: 40px 24px 120px 24px;
   margin: 0 auto;
   max-width: 1400px;
   width: 100%;
@@ -476,7 +476,7 @@ body::before {
   .site-footer {
     flex-direction: column;
     text-align: center;
-    padding-bottom: 24px;
+    padding-bottom: 120px;
     gap: 16px;
   }
   
