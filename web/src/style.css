@@ -274,7 +274,7 @@ body::before {
 .main-content {
   flex: 1;
   padding: 24px;
-  padding-bottom: calc(var(--player-height) + 40px);
+  padding-bottom: calc(var(--player-height) + 80px);
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -860,6 +860,7 @@ body::before {
   
   .main-content {
     padding: 16px;
+    padding-bottom: calc(var(--player-height) + 60px);
   }
   
   .stations-grid {
