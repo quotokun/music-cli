@@ -40,15 +40,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GY8RFCKBS0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-GY8RFCKBS0');
-    </script>
   </head>
   <body>
     <div id="app">
@@ -67,6 +58,7 @@
           <nav class="main-nav">
             <a href="/" class="nav-link active" data-link>Radio</a>
             <a href="/youtube" class="nav-link" data-link>YouTube</a>
+            <a href="/privacy" class="nav-link" data-link>Privacy</a>
           </nav>
           <div class="quick-links" id="quick-links">
             <!-- Icons will be injected here -->
@@ -102,6 +94,11 @@
               <span class="placeholder-icon" id="youtube-placeholder-icon"></span>
               <p>Enter a YouTube URL to start playing</p>
             </div>
+            <div id="youtube-consent-overlay" class="youtube-placeholder hidden">
+              <span class="placeholder-icon" id="youtube-lock-icon"></span>
+              <p>YouTube is disabled. Please enable it in your cookie settings.</p>
+              <button id="enable-youtube-btn" class="btn-cookie primary" style="margin-top: 16px;">Enable YouTube</button>
+            </div>
           </div>
 
           <div class="youtube-history-container">
@@ -111,6 +108,13 @@
             </div>
             <div id="youtube-history-list" class="history-list">
             </div>
+          </div>
+        </section>
+
+        <section id="legal-mode" class="mode-section">
+          <div id="legal-container"></div>
+          <div style="text-align: center; margin-top: 40px;">
+            <button class="btn-cookie" onclick="history.back()">Back to Player</button>
           </div>
         </section>
       </main>

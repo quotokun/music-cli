@@ -4,6 +4,8 @@ import audioManager from './services/AudioManager.js';
 import youtubeManager from './services/YouTubeManager.js';
 import historyService from './services/HistoryService.js';
 import { createIconElement } from './utils/icons.js';
+import consentService from './services/ConsentService.js';
+import { LegalPages } from './pages/LegalPages.js';
 
 let currentMode = 'radio';
 let activeCategory = null;
@@ -54,6 +56,7 @@ class Router {
 const router = new Router();
 
 function init() {
+  consentService.init();
   renderPlayerIcons();
   renderQuickLinks();
   renderCategoryFilters();
@@ -61,12 +64,80 @@ function init() {
   renderStations(stations);
   setupEventListeners();
   setupAudioManager();
-  setupYouTubePlayer();
+  
+  if (consentService.hasConsent('youtube')) {
+    setupYouTubePlayer();
+  }
+  
   renderHistory();
 
   router.register('/', () => switchMode('radio'));
   router.register('/youtube', () => switchMode('youtube'));
+  router.register('/privacy', () => {
+    switchMode('legal');
+    document.getElementById('legal-container').innerHTML = LegalPages.getPrivacyPolicy();
+  });
+  router.register('/terms', () => {
+    switchMode('legal');
+    document.getElementById('legal-container').innerHTML = LegalPages.getTermsOfService();
+  });
+  
+  if (!localStorage.getItem('music-cli-consent')) {
+    showCookieBanner();
+  }
+  
   router.render();
+}
+
+function showCookieBanner() {
+  const banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.className = 'cookie-banner';
+  
+  banner.innerHTML = `
+    <div class="cookie-content">
+      <div class="cookie-icon-wrapper"></div>
+      <div class="cookie-text">
+        <h4>We value your privacy</h4>
+        <p>We use cookies to enhance your experience. By clicking "Accept All", you consent to our use of analytics and YouTube. Learn more in our <a href="/privacy" data-link>Privacy Policy</a>.</p>
+      </div>
+    </div>
+    <div id="cookie-options" class="cookie-options">
+      <div class="cookie-option">
+        <label>Analytics (Google)</label>
+        <input type="checkbox" id="consent-analytics" checked>
+      </div>
+      <div class="cookie-option">
+        <label>YouTube Player</label>
+        <input type="checkbox" id="consent-youtube" checked>
+      </div>
+    </div>
+    <div class="cookie-actions">
+      <button id="btn-customize-cookies" class="btn-cookie">Customize</button>
+      <button id="btn-accept-cookies" class="btn-cookie primary">Accept All</button>
+    </div>
+  `;
+  
+  banner.querySelector('.cookie-icon-wrapper').appendChild(createIconElement('cookie', 24));
+  document.body.appendChild(banner);
+  
+  document.getElementById('btn-customize-cookies').addEventListener('click', () => {
+    const options = document.getElementById('cookie-options');
+    options.style.display = options.style.display === 'grid' ? 'none' : 'grid';
+  });
+  
+  document.getElementById('btn-accept-cookies').addEventListener('click', () => {
+    const analytics = document.getElementById('consent-analytics').checked;
+    const youtube = document.getElementById('consent-youtube').checked;
+    
+    consentService.saveConsent({ analytics, youtube });
+    banner.remove();
+    
+    if (youtube) {
+      setupYouTubePlayer();
+      document.getElementById('youtube-consent-overlay').classList.add('hidden');
+    }
+  });
 }
 
 function renderPlayerIcons() {
@@ -74,11 +145,13 @@ function renderPlayerIcons() {
   const pauseIcon = document.querySelector('.pause-icon');
   const volumeIcon = document.getElementById('volume-icon');
   const youtubeIcon = document.getElementById('youtube-placeholder-icon');
+  const lockIcon = document.getElementById('youtube-lock-icon');
 
   playIcon.appendChild(createIconElement('play', 24));
   pauseIcon.appendChild(createIconElement('pause', 24));
   volumeIcon.appendChild(createIconElement('volume2', 20));
   youtubeIcon.appendChild(createIconElement('film', 32));
+  if (lockIcon) lockIcon.appendChild(createIconElement('cookie', 32));
 }
 
 function renderQuickLinks() {
@@ -249,6 +322,18 @@ function setupEventListeners() {
     historyService.clearHistory();
     renderHistory();
   });
+
+  const enableYoutubeBtn = document.getElementById('enable-youtube-btn');
+  if (enableYoutubeBtn) {
+    enableYoutubeBtn.addEventListener('click', () => {
+      consentService.saveConsent({ youtube: true });
+      document.getElementById('youtube-consent-overlay').classList.add('hidden');
+      setupYouTubePlayer();
+      if (document.getElementById('cookie-banner')) {
+        document.getElementById('cookie-banner').remove();
+      }
+    });
+  }
 }
 
 function switchMode(mode) {
@@ -261,6 +346,12 @@ function switchMode(mode) {
   
   if (mode === 'youtube') {
     audioManager.pause();
+    if (!consentService.hasConsent('youtube')) {
+      document.getElementById('youtube-placeholder').classList.add('hidden');
+      document.getElementById('youtube-consent-overlay').classList.remove('hidden');
+    } else {
+      setupYouTubePlayer();
+    }
   } else {
     youtubeManager.pause();
   }
@@ -422,6 +513,12 @@ function playYouTubeVideo() {
   const url = input.value.trim();
   
   if (!url) return;
+
+  if (!consentService.hasConsent('youtube')) {
+    document.getElementById('youtube-placeholder').classList.add('hidden');
+    document.getElementById('youtube-consent-overlay').classList.remove('hidden');
+    return;
+  }
   
   if (!youtubeManager.isValidYouTubeUrl(url)) {
     input.classList.add('error-state');
