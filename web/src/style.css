@@ -35,7 +35,7 @@
   
   --header-height: 80px;
   --player-height: 80px;
-  --footer-padding: 60px;
+  --footer-padding: 100px;
 }
 
 * {
@@ -346,7 +346,7 @@ body::before {
 }
 
 .site-footer {
-  padding: 40px 24px;
+  padding: 40px 24px 20px 24px;
   margin: 0 auto;
   max-width: 1400px;
   width: 100%;
