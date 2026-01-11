@@ -58,10 +58,10 @@ const router = new Router();
 function init() {
   consentService.init();
   renderPlayerIcons();
-  renderQuickLinks();
   renderCategoryFilters();
   renderMoodFilters();
   renderStations(stations);
+  renderFooter();
   setupEventListeners();
   setupAudioManager();
   
@@ -154,26 +154,48 @@ function renderPlayerIcons() {
   if (lockIcon) lockIcon.appendChild(createIconElement('cookie', 32));
 }
 
-function renderQuickLinks() {
-  const container = document.getElementById('quick-links');
+function renderFooter() {
+  const footer = document.getElementById('site-footer');
+  if (!footer) return;
+
+  const version = import.meta.env.VITE_APP_VERSION || '1.0.0';
+  const hash = import.meta.env.VITE_GIT_HASH || 'dev';
+  const currentYear = new Date().getFullYear();
+
   const links = [
     { href: 'https://luongnv.com', text: 'Website', icon: 'globe' },
-    { href: 'https://github.com/luongnv89/music-cli', text: 'GitHub', icon: 'github', highlight: true },
-    { href: 'https://luongnv.com/claude-tools', text: 'Claude Tools', icon: 'bot' }
+    { href: 'https://github.com/luongnv89/music-cli', text: 'GitHub', icon: 'github' },
+    { href: 'https://luongnv.com/claude-tools', text: 'Claude Tools', icon: 'bot' },
+    { href: '/privacy', text: 'Privacy', icon: 'shield', internal: true }
   ];
 
-  links.forEach(link => {
-    const a = document.createElement('a');
-    a.href = link.href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.className = 'quick-link' + (link.highlight ? ' github-link' : '');
+  footer.innerHTML = `
+    <div class="footer-left">
+      <div class="footer-links">
+        ${links.map(link => `
+          <a href="${link.href}" 
+             ${link.internal ? 'data-link' : 'target="_blank" rel="noopener noreferrer"'} 
+             class="footer-link">
+            <span class="footer-link-icon" data-icon="${link.icon}"></span>
+            ${link.text}
+          </a>
+        `).join('')}
+      </div>
+      <div class="footer-copyright">
+        &copy; ${currentYear} music-cli. Code. Listen. Iterate.
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-version">
+        <span>v${version}</span>
+        <span class="version-hash">(${hash})</span>
+      </div>
+    </div>
+  `;
 
-    const iconSpan = createIconElement(link.icon);
-    a.title = link.text;
-
-    a.appendChild(iconSpan);
-    container.appendChild(a);
+  footer.querySelectorAll('[data-icon]').forEach(el => {
+    const iconName = el.dataset.icon;
+    el.appendChild(createIconElement(iconName, 14));
   });
 }
 
