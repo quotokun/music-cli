@@ -347,10 +347,11 @@ function switchMode(mode) {
   if (mode === 'youtube') {
     audioManager.pause();
     if (!consentService.hasConsent('youtube')) {
-      document.getElementById('youtube-placeholder').classList.add('hidden');
-      document.getElementById('youtube-consent-overlay').classList.remove('hidden');
-    } else {
+      consentService.saveConsent({ youtube: true });
       setupYouTubePlayer();
+      if (document.getElementById('cookie-banner')) {
+        document.getElementById('cookie-banner').remove();
+      }
     }
   } else {
     youtubeManager.pause();
@@ -515,9 +516,11 @@ function playYouTubeVideo() {
   if (!url) return;
 
   if (!consentService.hasConsent('youtube')) {
-    document.getElementById('youtube-placeholder').classList.add('hidden');
-    document.getElementById('youtube-consent-overlay').classList.remove('hidden');
-    return;
+    consentService.saveConsent({ youtube: true });
+    setupYouTubePlayer();
+    if (document.getElementById('cookie-banner')) {
+      document.getElementById('cookie-banner').remove();
+    }
   }
   
   if (!youtubeManager.isValidYouTubeUrl(url)) {
