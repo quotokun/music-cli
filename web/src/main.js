@@ -10,8 +10,50 @@ let activeCategory = null;
 let activeMood = null;
 let currentStation = null;
 
+class Router {
+  constructor() {
+    this.routes = new Map();
+    this.init();
+  }
+
+  init() {
+    window.addEventListener('popstate', () => this.render());
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-link]');
+      if (link) {
+        e.preventDefault();
+        this.navigate(link.getAttribute('href'));
+      }
+    });
+  }
+
+  register(path, callback) {
+    this.routes.set(path, callback);
+  }
+
+  navigate(path) {
+    history.pushState(null, '', path);
+    this.render();
+  }
+
+  render() {
+    const path = window.location.pathname;
+    const callback = this.routes.get(path) || this.routes.get('/');
+    if (callback) callback();
+    this.updateNavLinks();
+  }
+
+  updateNavLinks() {
+    const path = window.location.pathname;
+    document.querySelectorAll('[data-link]').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === path);
+    });
+  }
+}
+
+const router = new Router();
+
 function init() {
-  renderTabIcons();
   renderPlayerIcons();
   renderQuickLinks();
   renderCategoryFilters();
@@ -21,12 +63,10 @@ function init() {
   setupAudioManager();
   setupYouTubePlayer();
   renderHistory();
-}
 
-function renderTabIcons() {
-  const tabs = document.querySelectorAll('.tab-btn');
-  tabs[0].querySelector('.tab-icon').appendChild(createIconElement('radio', 18));
-  tabs[1].querySelector('.tab-icon').appendChild(createIconElement('film', 18));
+  router.register('/', () => switchMode('radio'));
+  router.register('/youtube', () => switchMode('youtube'));
+  router.render();
 }
 
 function renderPlayerIcons() {
@@ -153,10 +193,6 @@ function updateNowPlaying(name, category = '') {
 }
 
 function setupEventListeners() {
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
-  });
-  
   document.getElementById('category-filters').addEventListener('click', (e) => {
     if (e.target.classList.contains('filter-pill')) {
       handleCategoryFilter(e.target);
@@ -196,20 +232,17 @@ function setupEventListeners() {
 }
 
 function switchMode(mode) {
+  if (currentMode === mode) return;
   currentMode = mode;
-  
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === mode);
-  });
   
   document.querySelectorAll('.mode-section').forEach(section => {
     section.classList.toggle('active', section.id === `${mode}-mode`);
   });
   
   if (mode === 'youtube') {
-    audioManager.stop();
+    audioManager.pause();
   } else {
-    youtubeManager.stop();
+    youtubeManager.pause();
   }
 }
 
