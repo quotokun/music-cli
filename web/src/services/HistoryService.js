@@ -35,6 +35,13 @@ class HistoryService {
     return history;
   }
 
+  removeFromHistory(videoId) {
+    let history = this.getHistory();
+    history = history.filter((item) => item.id !== videoId);
+    this._save(history);
+    return history;
+  }
+
   clearHistory() {
     localStorage.removeItem(this.STORAGE_KEY);
   }

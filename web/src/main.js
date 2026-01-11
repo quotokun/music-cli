@@ -510,14 +510,30 @@ function renderHistory() {
     const timeAgo = formatTimeAgo(new Date(item.timestamp));
 
     historyItem.innerHTML = `
-      <div class="history-item-info">
-        <div class="history-item-icon"></div>
-        <div class="history-item-title">${item.title}</div>
+      <div class="history-item-content">
+        <div class="history-item-info">
+          <div class="history-item-icon"></div>
+          <div class="history-item-title">${item.title}</div>
+        </div>
+        <div class="history-item-meta">
+          <div class="history-item-time">${timeAgo}</div>
+          <button class="remove-history-btn" title="Remove from history" data-id="${item.id}">
+          </button>
+        </div>
       </div>
-      <div class="history-item-time">${timeAgo}</div>
     `;
 
-    historyItem.querySelector('.history-item-icon').appendChild(createIconElement('play', 14));
+    const iconContainer = historyItem.querySelector('.history-item-icon');
+    iconContainer.appendChild(createIconElement('play', 14));
+
+    const removeBtn = historyItem.querySelector('.remove-history-btn');
+    removeBtn.appendChild(createIconElement('trash2', 14));
+    
+    removeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      historyService.removeFromHistory(item.id);
+      renderHistory();
+    });
 
     historyItem.addEventListener('click', () => {
       document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${item.id}`;
