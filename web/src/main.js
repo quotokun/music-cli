@@ -136,23 +136,6 @@ function handleInitialParams() {
     playWhenReady();
   }
 }
-  } else if (videoId) {
-    if (currentMode !== 'youtube') {
-      router.navigate('/youtube');
-    }
-
-    const checkYoutubeAndPlay = () => {
-      if (youtubeManager.isReady()) {
-        document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${videoId}`;
-        playYouTubeVideo();
-      } else {
-        setTimeout(checkYoutubeAndPlay, 500);
-      }
-    };
-
-    checkYoutubeAndPlay();
-  }
-}
 
 function showCookieBanner() {
   const banner = document.createElement('div');
