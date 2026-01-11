@@ -69,7 +69,8 @@ function initPlayer(containerId) {
             };
             const state = states[event.data] || 'unknown';
             if (onStateChange) {
-              onStateChange(state, currentVideoId);
+              const videoData = player && player.getVideoData ? player.getVideoData() : null;
+              onStateChange(state, currentVideoId, videoData);
             }
           },
           onError: (event) => {

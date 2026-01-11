@@ -2,6 +2,7 @@ import './style.css';
 import { stations, categories, moods, moodIcons, searchStations, getStationsByCategory, getStationsByMood } from './data/stations.js';
 import audioManager from './services/AudioManager.js';
 import youtubeManager from './services/YouTubeManager.js';
+import historyService from './services/HistoryService.js';
 import { createIconElement } from './utils/icons.js';
 
 let currentMode = 'radio';
@@ -19,6 +20,7 @@ function init() {
   setupEventListeners();
   setupAudioManager();
   setupYouTubePlayer();
+  renderHistory();
 }
 
 function renderTabIcons() {
@@ -186,6 +188,11 @@ function setupEventListeners() {
   document.getElementById('youtube-url').addEventListener('keypress', (e) => {
     if (e.key === 'Enter') playYouTubeVideo();
   });
+
+  document.getElementById('clear-history-btn').addEventListener('click', () => {
+    historyService.clearHistory();
+    renderHistory();
+  });
 }
 
 function switchMode(mode) {
@@ -286,7 +293,7 @@ function setupAudioManager() {
 function setupYouTubePlayer() {
   youtubeManager.initPlayer('youtube-player');
   
-  youtubeManager.setOnStateChange((state, videoId) => {
+  youtubeManager.setOnStateChange((state, videoId, videoData) => {
     const playPauseBtn = document.getElementById('play-pause-btn');
     const visualizer = document.getElementById('visualizer');
     
@@ -296,12 +303,65 @@ function setupYouTubePlayer() {
       if (state === 'playing') {
         playPauseBtn.classList.add('playing');
         visualizer.classList.add('playing');
+
+        if (videoData && videoData.title) {
+          updateNowPlaying(videoData.title, 'YouTube');
+          historyService.addToHistory({ id: videoId, title: videoData.title });
+          renderHistory();
+        }
       } else {
         playPauseBtn.classList.remove('playing');
         visualizer.classList.remove('playing');
       }
     }
   });
+}
+
+function renderHistory() {
+  const container = document.getElementById('youtube-history-list');
+  const history = historyService.getHistory();
+
+  container.innerHTML = '';
+
+  if (history.length === 0) {
+    container.innerHTML = '<p style="color: var(--color-text-muted); text-align: center; padding: 20px;">No recent videos</p>';
+    return;
+  }
+
+  history.forEach((item) => {
+    const historyItem = document.createElement('div');
+    historyItem.className = 'history-item';
+
+    const timeAgo = formatTimeAgo(new Date(item.timestamp));
+
+    historyItem.innerHTML = `
+      <div class="history-item-info">
+        <div class="history-item-icon"></div>
+        <div class="history-item-title">${item.title}</div>
+      </div>
+      <div class="history-item-time">${timeAgo}</div>
+    `;
+
+    historyItem.querySelector('.history-item-icon').appendChild(createIconElement('play', 14));
+
+    historyItem.addEventListener('click', () => {
+      document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${item.id}`;
+      playYouTubeVideo();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    container.appendChild(historyItem);
+  });
+}
+
+function formatTimeAgo(date) {
+  const seconds = Math.floor((new Date() - date) / 1000);
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return date.toLocaleDateString();
 }
 
 function playYouTubeVideo() {
