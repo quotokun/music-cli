@@ -123,7 +123,7 @@ function handleInitialParams() {
     if (currentMode !== 'youtube') {
       router.navigate('/youtube');
     }
-    
+
     const playWhenReady = () => {
       if (youtubeManager.isReady()) {
         document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${videoId}`;
@@ -132,7 +132,7 @@ function handleInitialParams() {
         setTimeout(playWhenReady, 500);
       }
     };
-    
+
     playWhenReady();
   }
 }
@@ -140,7 +140,7 @@ function handleInitialParams() {
     if (currentMode !== 'youtube') {
       router.navigate('/youtube');
     }
-    
+
     const checkYoutubeAndPlay = () => {
       if (youtubeManager.isReady()) {
         document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${videoId}`;
@@ -149,7 +149,7 @@ function handleInitialParams() {
         setTimeout(checkYoutubeAndPlay, 500);
       }
     };
-    
+
     checkYoutubeAndPlay();
   }
 }
@@ -342,7 +342,7 @@ function playStation(station) {
 
   updateNowPlaying(station.name, station.category);
   audioManager.play(station);
-  
+
   updatePlaybackUrl('station', station.id);
 }
 
@@ -656,7 +656,7 @@ function playYouTubeVideo() {
   currentStation = null;
 
   document.querySelectorAll('.station-card').forEach(card => card.classList.remove('playing'));
-  
+
   updatePlaybackUrl('v', videoId);
 }
 
