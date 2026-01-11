@@ -29,6 +29,22 @@ class Router {
     });
   }
 
+  getQueryParams() {
+    return new URLSearchParams(window.location.search);
+  }
+
+  updateUrlParams(params) {
+    const url = new URL(window.location.href);
+    Object.entries(params).forEach(([key, value]) => {
+      if (value === null) {
+        url.searchParams.delete(key);
+      } else {
+        url.searchParams.set(key, value);
+      }
+    });
+    history.replaceState(null, '', url.pathname + url.search);
+  }
+
   register(path, callback) {
     this.routes.set(path, callback);
   }
@@ -87,6 +103,55 @@ function init() {
   }
 
   router.render();
+  handleInitialParams();
+}
+
+function handleInitialParams() {
+  const params = router.getQueryParams();
+  const stationId = params.get('station');
+  const videoId = params.get('v');
+
+  if (stationId) {
+    const parsedId = parseInt(stationId);
+    if (!isNaN(parsedId)) {
+      const station = stations.find(s => s.id === parsedId);
+      if (station) {
+        playStation(station);
+      }
+    }
+  } else if (videoId) {
+    if (currentMode !== 'youtube') {
+      router.navigate('/youtube');
+    }
+    
+    const playWhenReady = () => {
+      if (youtubeManager.isReady()) {
+        document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${videoId}`;
+        playYouTubeVideo();
+      } else {
+        setTimeout(playWhenReady, 500);
+      }
+    };
+    
+    playWhenReady();
+  }
+}
+  } else if (videoId) {
+    if (currentMode !== 'youtube') {
+      router.navigate('/youtube');
+    }
+    
+    const checkYoutubeAndPlay = () => {
+      if (youtubeManager.isReady()) {
+        document.getElementById('youtube-url').value = `https://www.youtube.com/watch?v=${videoId}`;
+        playYouTubeVideo();
+      } else {
+        setTimeout(checkYoutubeAndPlay, 500);
+      }
+    };
+    
+    checkYoutubeAndPlay();
+  }
 }
 
 function showCookieBanner() {
@@ -277,6 +342,14 @@ function playStation(station) {
 
   updateNowPlaying(station.name, station.category);
   audioManager.play(station);
+  
+  updatePlaybackUrl('station', station.id);
+}
+
+function updatePlaybackUrl(type, value) {
+  const params = { station: null, v: null };
+  params[type] = value;
+  router.updateUrlParams(params);
 }
 
 function updateNowPlaying(name, category = '') {
@@ -583,6 +656,8 @@ function playYouTubeVideo() {
   currentStation = null;
 
   document.querySelectorAll('.station-card').forEach(card => card.classList.remove('playing'));
+  
+  updatePlaybackUrl('v', videoId);
 }
 
 function togglePlayback() {
