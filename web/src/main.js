@@ -304,14 +304,37 @@ function renderStations(stationsToRender) {
     card.dataset.stationId = station.id;
 
     card.innerHTML = `
+      <div class="station-status-icon"></div>
       <div class="station-name">${station.name}</div>
       <div class="station-category">${station.category}</div>
     `;
 
+    const statusIcon = card.querySelector(".station-status-icon");
+    statusIcon.appendChild(createIconElement("play", 10));
+    
     card.addEventListener('click', () => playStation(station));
     grid.appendChild(card);
   });
 }
+
+function updateStationCardStatus(state, station) { 
+  document.querySelectorAll(".station-card").forEach(card => { 
+    const isThisStation = parseInt(card.dataset.stationId) === station?.id; 
+    const statusIcon = card.querySelector(".station-status-icon"); 
+    if (!statusIcon) return; 
+ 
+    card.classList.toggle("playing", isThisStation && state === "playing"); 
+    card.classList.toggle("paused", isThisStation && state === "paused"); 
+ 
+    if (isThisStation) { 
+      statusIcon.innerHTML = ""; 
+      statusIcon.appendChild(createIconElement(state === "playing" ? "pause" : "play", 10)); 
+    } else { 
+      statusIcon.innerHTML = ""; 
+      statusIcon.appendChild(createIconElement("play", 10)); 
+    } 
+  }); 
+} 
 
 function playStation(station) {
   currentStation = station;
@@ -498,6 +521,7 @@ function applyFilters() {
 
 function setupAudioManager() {
   audioManager.onStateChange = (state, station) => {
+    updateStationCardStatus(state, station);
     const playPauseBtn = document.getElementById('play-pause-btn');
     const visualizer = document.getElementById('visualizer');
 
