@@ -46,7 +46,7 @@ function initPlayer(containerId) {
           controls: 1,
           modestbranding: 1,
           rel: 0,
-          fs: 0,
+          fs: 1,
           playsinline: 1,
         },
         events: {
